@@ -473,18 +473,195 @@
       color: var(--muted);
     }
 
+    /* Package Selector */
+    .packages-wrap {
+      margin-bottom: 18px;
+    }
+
+    .packages-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .packages-heading strong {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .packages-heading span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pkg-card {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      background: rgba(15, 21, 34, 0.78);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .pkg-card:hover {
+      border-color: rgba(223, 181, 67, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .pkg-card.active {
+      border-color: var(--gold-2);
+      background: linear-gradient(145deg, rgba(223, 181, 67, 0.14), rgba(15, 21, 34, 0.94));
+      box-shadow: 0 12px 30px rgba(223, 181, 67, 0.14);
+    }
+
+    .pkg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pkg-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-soft);
+    }
+
+    .pkg-card.active .pkg-badge {
+      background: rgba(223, 181, 67, 0.18);
+      color: var(--gold-1);
+    }
+
+    .pkg-badge.best {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+    }
+
+    .pkg-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: 0.18s;
+    }
+
+    .pkg-card.active .pkg-radio {
+      border-color: var(--gold-1);
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #07090f;
+    }
+
+    .pkg-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .pkg-price {
+      font-size: clamp(1.32rem, 3.2vw, 1.6rem);
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--gold-1);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .pkg-price small {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      font-family: inherit;
+      letter-spacing: 0.01em;
+    }
+
+    .pkg-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .pkg-switch-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pkg-mini-btn {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(5, 7, 11, 0.65);
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.18s;
+    }
+
+    .pkg-mini-btn strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 2px;
+    }
+
+    .pkg-mini-btn span {
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--muted);
+    }
+
+    .pkg-mini-btn.active {
+      border-color: var(--gold-2);
+      background: rgba(223, 181, 67, 0.12);
+    }
+
+    .pkg-mini-btn.active strong { color: var(--gold-1); }
+    .pkg-mini-btn.active span { color: var(--text); font-weight: 700; }
+
     /* Pricing strip */
     .price-panel {
       background: linear-gradient(135deg, rgba(223, 181, 67, 0.11), rgba(15, 21, 34, 0.92));
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .price-label {
@@ -922,6 +1099,8 @@
       .hero-top { flex-direction: column-reverse; text-align: center; gap: 16px; }
       .hero-logo-box { width: 92px; height: 92px; }
       .features { grid-template-columns: 1fr; }
+      .pkg-grid { grid-template-columns: 1fr; }
+      .pkg-switch-row { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .step-line { width: 10px; }
       .bank-row { flex-direction: column; align-items: flex-start; }
@@ -1015,10 +1194,42 @@
           </div>
         </div>
 
+        <div class="packages-wrap">
+          <div class="packages-heading">
+            <strong>Pilih Paket Akses VIP</strong>
+            <span>Nominal transfer SeaBank menyesuaikan paket yang dipilih</span>
+          </div>
+          <div class="pkg-grid" role="radiogroup" aria-label="Pilihan paket Trabar KFX">
+            <button type="button" class="pkg-card active" id="pkg-card-2w" data-pkg="2w" onclick="selectPackage('2w')">
+              <div class="pkg-top">
+                <span class="pkg-badge">2 Minggu</span>
+                <span class="pkg-radio" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+              </div>
+              <div class="pkg-title">Paket 2 Minggu</div>
+              <div class="pkg-price"><small>min. </small><span id="pkg-price-2w">Rp 300.000</span></div>
+              <div class="pkg-desc">Akses 14 hari grup WhatsApp VIP, analisa harian &amp; sesi trabar.</div>
+            </button>
+
+            <button type="button" class="pkg-card" id="pkg-card-3m" data-pkg="3m" onclick="selectPackage('3m')">
+              <div class="pkg-top">
+                <span class="pkg-badge best">3 Bulan • Hemat</span>
+                <span class="pkg-radio" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+              </div>
+              <div class="pkg-title">Paket 3 Bulan</div>
+              <div class="pkg-price"><span id="pkg-price-3m">Rp 550.000</span><small> / 3 bulan</small></div>
+              <div class="pkg-desc">Akses 90 hari penuh grup WhatsApp VIP dengan biaya jauh lebih hemat.</div>
+            </button>
+          </div>
+        </div>
+
         <div class="price-panel">
           <div>
-            <div class="price-label">Biaya Akses Member VIP</div>
-            <div class="price-val" id="display-price">Rp 150.000</div>
+            <div class="price-label">Paket Terpilih: <span id="display-pkg-name" style="color: var(--gold-1);">Paket 2 Minggu</span></div>
+            <div class="price-val" id="display-price">Rp 300.000</div>
           </div>
           <div class="pay-chip">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -1053,9 +1264,20 @@
           <div>
             <div class="section-kicker">Langkah 2 • Pembayaran Tunggal Resmi</div>
             <h2>Transfer via SeaBank</h2>
-            <p class="section-desc">Silakan transfer sesuai nominal ke rekening SeaBank di bawah, lalu isi data konfirmasi.</p>
+            <p class="section-desc">Silakan transfer sesuai nominal paket ke rekening SeaBank di bawah, lalu isi data konfirmasi.</p>
           </div>
           <button type="button" class="btn btn-ghost btn-sm" onclick="showView('landing')">← Kembali</button>
+        </div>
+
+        <div class="pkg-switch-row" aria-label="Ganti paket di halaman pembayaran">
+          <button type="button" class="pkg-mini-btn active" id="pkg-mini-2w" onclick="selectPackage('2w')">
+            <strong>Paket 2 Minggu</strong>
+            <span>min. <em id="mini-price-2w" style="font-style:normal;">Rp 300.000</em></span>
+          </button>
+          <button type="button" class="pkg-mini-btn" id="pkg-mini-3m" onclick="selectPackage('3m')">
+            <strong>Paket 3 Bulan (Hemat)</strong>
+            <span id="mini-price-3m">Rp 550.000</span>
+          </button>
         </div>
 
         <div class="seabank-card">
@@ -1071,6 +1293,13 @@
           </div>
 
           <div class="bank-rows">
+            <div class="bank-row">
+              <div>
+                <div class="bank-row-label">Paket Terpilih</div>
+                <div class="bank-row-val plain" id="sb-pkg-name">Paket 2 Minggu</div>
+              </div>
+            </div>
+
             <div class="bank-row">
               <div>
                 <div class="bank-row-label">Nomor Rekening SeaBank</div>
@@ -1200,17 +1429,45 @@
     const STORAGE_KEYS = {
       SETTINGS: 'kfx_settings',
       ORDERS: 'kfx_orders',
-      CURRENT_ORDER: 'kfx_current_order_id'
+      CURRENT_ORDER: 'kfx_current_order_id',
+      SELECTED_PKG: 'kfx_selected_pkg'
     };
 
     const DEFAULT_SETTINGS = {
       pin: '2026',
-      price: 'Rp 150.000',
+      price2w: 'Rp 300.000',
+      price3m: 'Rp 550.000',
       waLink: 'https://chat.whatsapp.com/CONTOH-LINK-GRUP-KFX',
       seabankNumber: '901234567890',
       seabankName: 'KFX Community Official',
       seabankNote: 'Pastikan nama pengirim jelas dan lampirkan bukti transfer SeaBank agar proses verifikasi lebih cepat.'
     };
+
+    function getPackages(s = getSettings()) {
+      return [
+        { id: '2w', name: 'Paket 2 Minggu', label: '2 Minggu (min. ' + s.price2w + ')', price: s.price2w },
+        { id: '3m', name: 'Paket 3 Bulan', label: '3 Bulan (' + s.price3m + ')', price: s.price3m }
+      ];
+    }
+
+    function getSelectedPkgId() {
+      const id = readStore(STORAGE_KEYS.SELECTED_PKG);
+      return id === '3m' ? '3m' : '2w';
+    }
+
+    function getSelectedPackage(s = getSettings()) {
+      const id = getSelectedPkgId();
+      const pkgs = getPackages(s);
+      return pkgs.find(p => p.id === id) || pkgs[0];
+    }
+
+    function selectPackage(pkgId) {
+      const validId = pkgId === '3m' ? '3m' : '2w';
+      writeStore(STORAGE_KEYS.SELECTED_PKG, validId);
+      renderSettings();
+      const pkg = getSelectedPackage();
+      showToast(`${pkg.name} dipilih (${pkg.price}).`, 'info');
+    }
 
     const memStorage = {};
     function readStore(key) {
@@ -1398,10 +1655,25 @@
 
     function renderSettings() {
       const s = getSettings();
-      document.getElementById('display-price').textContent = s.price;
+      const pkg = getSelectedPackage(s);
+
+      document.getElementById('pkg-price-2w').textContent = s.price2w;
+      document.getElementById('pkg-price-3m').textContent = s.price3m;
+      document.getElementById('mini-price-2w').textContent = s.price2w;
+      document.getElementById('mini-price-3m').textContent = s.price3m;
+
+      ['2w', '3m'].forEach(id => {
+        document.getElementById('pkg-card-' + id).classList.toggle('active', pkg.id === id);
+        document.getElementById('pkg-mini-' + id).classList.toggle('active', pkg.id === id);
+      });
+
+      document.getElementById('display-pkg-name').textContent = pkg.name;
+      document.getElementById('display-price').textContent = pkg.price;
+      document.getElementById('sb-pkg-name').textContent = pkg.id === '2w' ? pkg.name + ' (min.)' : pkg.name;
       document.getElementById('sb-number').textContent = s.seabankNumber || '-';
       document.getElementById('sb-name').textContent = s.seabankName || '-';
-      document.getElementById('sb-price').textContent = s.price;
+      document.getElementById('sb-price').textContent = pkg.price;
+
       const noteWrap = document.getElementById('sb-note-wrap');
       if (s.seabankNote) {
         document.getElementById('sb-note').textContent = s.seabankNote;
@@ -1442,12 +1714,15 @@
       }
 
       const s = getSettings();
+      const pkg = getSelectedPackage(s);
       const order = {
         id: 'KFX-' + Math.floor(100000 + Math.random() * 900000),
         name,
         wa,
+        packageId: pkg.id,
+        packageName: pkg.name,
         method: 'SeaBank',
-        amount: s.price,
+        amount: pkg.price,
         proof: proofDataUrl,
         status: 'pending',
         createdAt: new Date().toLocaleString('id-ID', {
@@ -1467,7 +1742,7 @@
       document.getElementById('order-form').reset();
       clearProof();
 
-      showToast('Konfirmasi pembayaran SeaBank berhasil dikirim.', 'success');
+      showToast(`Konfirmasi ${pkg.name} berhasil dikirim.`, 'success');
       showView('status');
     }
 
@@ -1514,8 +1789,9 @@
       addReceiptRow(receipt, 'Kode Order', order.id, true);
       addReceiptRow(receipt, 'Nama Member', order.name);
       addReceiptRow(receipt, 'WhatsApp', order.wa);
+      addReceiptRow(receipt, 'Paket', order.packageName || 'Paket VIP');
       addReceiptRow(receipt, 'Metode', order.method || 'SeaBank');
-      addReceiptRow(receipt, 'Nominal', order.amount || getSettings().price, true);
+      addReceiptRow(receipt, 'Nominal', order.amount || getSettings().price2w, true);
       addReceiptRow(receipt, 'Waktu Kirim', order.createdAt || '-');
       addReceiptRow(receipt, 'Bukti Transfer', order.proof ? 'Terlampir' : 'Tidak dilampirkan');
 

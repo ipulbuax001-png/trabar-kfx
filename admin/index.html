@@ -755,7 +755,7 @@
               </div>
               <div style="text-align:right;">
                 <div style="font-size:0.84rem; color:var(--text);" id="prev-sb-name">-</div>
-                <div style="font-size:0.84rem; font-weight:800; color:var(--gold-1);" id="prev-sb-price">-</div>
+                <div style="font-size:0.79rem; font-weight:800; color:var(--gold-1);" id="prev-sb-price">-</div>
               </div>
             </div>
 
@@ -777,14 +777,19 @@
                 <textarea id="set-sb-note" rows="2" placeholder="Instruksi tambahan yang tampil di kartu SeaBank member..."></textarea>
               </div>
 
-              <div class="divider-title">Harga &amp; Link Grup WhatsApp VIP</div>
+              <div class="divider-title">Harga Paket &amp; Link Grup WhatsApp VIP</div>
 
               <div class="field">
-                <label for="set-price">Nominal Pembayaran</label>
-                <input id="set-price" type="text" required placeholder="Contoh: Rp 150.000" />
+                <label for="set-price-2w">Paket 2 Minggu (Minimal)</label>
+                <input id="set-price-2w" type="text" required placeholder="Contoh: Rp 300.000" />
               </div>
 
               <div class="field">
+                <label for="set-price-3m">Paket 3 Bulan</label>
+                <input id="set-price-3m" type="text" required placeholder="Contoh: Rp 550.000" />
+              </div>
+
+              <div class="field full">
                 <label for="set-wa-link">Link Undangan Grup WhatsApp VIP</label>
                 <input id="set-wa-link" type="url" required placeholder="https://chat.whatsapp.com/..." />
               </div>
@@ -839,7 +844,8 @@
 
     const DEFAULT_SETTINGS = {
       pin: '2026',
-      price: 'Rp 150.000',
+      price2w: 'Rp 300.000',
+      price3m: 'Rp 550.000',
       waLink: 'https://chat.whatsapp.com/CONTOH-LINK-GRUP-KFX',
       seabankNumber: '901234567890',
       seabankName: 'KFX Community Official',
@@ -1022,13 +1028,17 @@
       bankEl.className = 'sb-mini';
       bankEl.textContent = 'SeaBank';
 
+      const pkgEl = document.createElement('span');
+      pkgEl.textContent = order.packageName || 'Paket VIP';
+
       const amtEl = document.createElement('span');
-      amtEl.textContent = order.amount || getSettings().price;
+      amtEl.textContent = order.amount || getSettings().price2w;
 
       const timeEl = document.createElement('span');
       timeEl.textContent = order.createdAt || '-';
 
       meta.appendChild(waEl);
+      meta.appendChild(pkgEl);
       meta.appendChild(bankEl);
       meta.appendChild(amtEl);
       meta.appendChild(timeEl);
@@ -1180,7 +1190,9 @@
     function updateSettingsPreview() {
       document.getElementById('prev-sb-number').textContent = document.getElementById('set-sb-number').value.trim() || '-';
       document.getElementById('prev-sb-name').textContent = document.getElementById('set-sb-name').value.trim() || '-';
-      document.getElementById('prev-sb-price').textContent = document.getElementById('set-price').value.trim() || '-';
+      const p2 = document.getElementById('set-price-2w').value.trim() || '-';
+      const p3 = document.getElementById('set-price-3m').value.trim() || '-';
+      document.getElementById('prev-sb-price').textContent = `2 Mgg: ${p2} • 3 Bln: ${p3}`;
     }
 
     function loadSettingsForm() {
@@ -1188,13 +1200,14 @@
       document.getElementById('set-sb-number').value = s.seabankNumber;
       document.getElementById('set-sb-name').value = s.seabankName;
       document.getElementById('set-sb-note').value = s.seabankNote;
-      document.getElementById('set-price').value = s.price;
+      document.getElementById('set-price-2w').value = s.price2w;
+      document.getElementById('set-price-3m').value = s.price3m;
       document.getElementById('set-wa-link').value = s.waLink;
       document.getElementById('set-pin').value = s.pin;
       updateSettingsPreview();
     }
 
-    ['set-sb-number', 'set-sb-name', 'set-price'].forEach(id => {
+    ['set-sb-number', 'set-sb-name', 'set-price-2w', 'set-price-3m'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateSettingsPreview);
     });
 
@@ -1216,14 +1229,15 @@
         seabankNumber: document.getElementById('set-sb-number').value.trim(),
         seabankName: document.getElementById('set-sb-name').value.trim(),
         seabankNote: document.getElementById('set-sb-note').value.trim(),
-        price: document.getElementById('set-price').value.trim(),
+        price2w: document.getElementById('set-price-2w').value.trim(),
+        price3m: document.getElementById('set-price-3m').value.trim(),
         waLink,
         pin: newPin
       };
 
       writeStore(STORAGE_KEYS.SETTINGS, JSON.stringify(updated));
       updateSettingsPreview();
-      showToast('Pengaturan SeaBank, harga, link WA, dan PIN berhasil disimpan!', 'success');
+      showToast('Pengaturan SeaBank, paket, link WA, dan PIN berhasil disimpan!', 'success');
     }
 
     function openLightbox(src, caption) {
